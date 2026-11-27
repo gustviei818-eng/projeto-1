@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="Corrida das Profissões 2026 - EEEP Napoleão Neves da Luz"
+  >
+
+  <title>Corrida das Profissões 2026</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="game-container">
+    <header class="game-header">
+      <p class="school-name">EEEP Napoleão Neves da Luz</p>
+      <h1>🏁 Corrida das Profissões 2026 🏁</h1>
+      <p class="subtitle">
+        Escolha seu curso, torça e descubra quem vencerá!
+      </p>
+    </header>
+
+    <section
+      id="selectionScreen"
+      class="screen selection-screen"
+      aria-labelledby="selectionTitle"
+    >
+      <h2 id="selectionTitle">Escolha seu curso</h2>
+      <p>O vencedor será sorteado em cada nova corrida.</p>
+
+      <div class="course-grid">
+        <button
+          class="course-button informatica"
+          type="button"
+          data-course="Informática"
+        >
+          <span class="course-icon">💻</span>
+          <span>Informática</span>
+        </button>
+
+        <button
+          class="course-button contabilidade"
+          type="button"
+          data-course="Contabilidade"
+        >
+          <span class="course-icon">📊</span>
+          <span>Contabilidade</span>
+        </button>
+
+        <button
+          class="course-button agropecuaria"
+          type="button"
+          data-course="Agropecuária"
+        >
+          <span class="course-icon">🌱</span>
+          <span>Agropecuária</span>
+        </button>
+
+        <button
+          class="course-button financas"
+          type="button"
+          data-course="Finanças"
+        >
+          <span class="course-icon">💰</span>
+          <span>Finanças</span>
+        </button>
+
+        <button
+          class="course-button administracao"
+          type="button"
+          data-course="Administração"
+        >
+          <span class="course-icon">📋</span>
+          <span>Administração</span>
+        </button>
+      </div>
+
+      <p id="selectedCourseText" class="selected-course" aria-live="polite">
+        Nenhum curso selecionado.
+      </p>
+
+      <button id="startButton" class="main-button" type="button" disabled>
+        Começar corrida
+      </button>
+    </section>
+
+    <section
+      id="raceScreen"
+      class="screen race-screen hidden"
+      aria-labelledby="raceTitle"
+    >
+      <div class="race-information">
+        <div>
+          <h2 id="raceTitle">A corrida começou!</h2>
+          <p id="supportText">Você está torcendo por...</p>
+        </div>
+
+        <p id="countdown" class="countdown" aria-live="polite">3</p>
+      </div>
+
+      <div class="track">
+        <div class="finish-line" aria-hidden="true"></div>
+
+        <div class="lane">
+          <div class="lane-label">
+            <span>💻</span>
+            <strong>Informática</strong>
+          </div>
+
+          <div
+            id="car-informatica"
+            class="car car-informatica"
+            aria-label="Carro de Informática"
+          >
+            <span>💻</span>
+          </div>
+        </div>
+
+        <div class="lane">
+          <div class="lane-label">
+            <span>📊</span>
+            <strong>Contabilidade</strong>
+          </div>
+
+          <div
+            id="car-contabilidade"
+            class="car car-contabilidade"
+            aria-label="Carro de Contabilidade"
+          >
+            <span>📊</span>
+          </div>
+        </div>
+
+        <div class="lane">
+          <div class="lane-label">
+            <span>🌱</span>
+            <strong>Agropecuária</strong>
+          </div>
+
+          <div
+            id="car-agropecuaria"
+            class="car car-agropecuaria"
+            aria-label="Carro de Agropecuária"
+          >
+            <span>🌱</span>
+          </div>
+        </div>
+
+        <div class="lane">
+          <div class="lane-label">
+            <span>💰</span>
+            <strong>Finanças</strong>
+          </div>
+
+          <div
+            id="car-financas"
+            class="car car-financas"
+            aria-label="Carro de Finanças"
+          >
+            <span>💰</span>
+          </div>
+        </div>
+
+        <div class="lane">
+          <div class="lane-label">
+            <span>📋</span>
+            <strong>Administração</strong>
+          </div>
+
+          <div
+            id="car-administracao"
+            class="car car-administracao"
+            aria-label="Carro de Administração"
+          >
+            <span>📋</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="resultScreen"
+      class="screen result-screen hidden"
+      aria-labelledby="resultTitle"
+    >
+      <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+      <div class="result-content">
+        <p class="trophy">🏆</p>
+        <p class="result-label">Curso vencedor</p>
+        <h2 id="resultTitle">Informática venceu!</h2>
+        <p id="resultMessage"></p>
+
+        <div class="invitation">
+          <span>💻</span>
+          <strong>Vem ser Infor!!</strong>
+          <span>🚀</span>
+        </div>
+
+        <button id="restartButton" class="main-button" type="button">
+          Correr novamente
+        </button>
+      </div>
+    </section>
+
+    <footer>
+      Feira das Profissões 2026
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

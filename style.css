@@ -1,0 +1,486 @@
+:root {
+  --blue-dark: #081c3a;
+  --blue: #0754c9;
+  --cyan: #22d3ee;
+  --yellow: #ffd43b;
+  --white: #ffffff;
+  --track: #313846;
+  --green: #16a34a;
+  --red: #dc2626;
+  --purple: #7c3aed;
+  --orange: #ea580c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(circle at top, #1173e8 0%, #081c3a 55%, #030b17 100%);
+}
+
+button {
+  font: inherit;
+}
+
+.game-container {
+  width: min(1180px, 100%);
+  min-height: 100vh;
+  margin: auto;
+  padding: 24px;
+}
+
+.game-header {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.school-name {
+  margin: 0;
+  color: var(--yellow);
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  font-weight: 800;
+  letter-spacing: 0.08rem;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 10px 0;
+  font-size: clamp(2rem, 6vw, 4rem);
+  line-height: 1;
+  text-shadow: 0 5px 0 rgba(0, 0, 0, 0.25);
+}
+
+.subtitle {
+  margin: 0;
+  color: #dbeafe;
+  font-size: 1.1rem;
+}
+
+.screen {
+  position: relative;
+  min-height: 600px;
+  padding: 30px;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, 0.18);
+  border-radius: 28px;
+  background: rgba(7, 25, 54, 0.92);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
+}
+
+.hidden {
+  display: none;
+}
+
+.selection-screen {
+  text-align: center;
+}
+
+.selection-screen h2,
+.race-information h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.7rem, 4vw, 2.7rem);
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin: 35px 0;
+}
+
+.course-button {
+  min-height: 170px;
+  padding: 20px 10px;
+  color: var(--white);
+  cursor: pointer;
+  border: 4px solid transparent;
+  border-radius: 22px;
+  box-shadow: 0 10px 0 rgba(0, 0, 0, 0.25);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    filter 180ms ease;
+}
+
+.course-button:hover,
+.course-button:focus-visible {
+  filter: brightness(1.14);
+  outline: none;
+  transform: translateY(-6px);
+}
+
+.course-button.selected {
+  border-color: var(--yellow);
+  transform: translateY(-6px) scale(1.04);
+}
+
+.course-icon {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 3.5rem;
+}
+
+.course-button span:last-child {
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+.informatica {
+  background: linear-gradient(145deg, #0674e8, #083a9e);
+}
+
+.contabilidade {
+  background: linear-gradient(145deg, #e53935, #981b1b);
+}
+
+.agropecuaria {
+  background: linear-gradient(145deg, #25a745, #116b2c);
+}
+
+.financas {
+  background: linear-gradient(145deg, #f39219, #b44908);
+}
+
+.administracao {
+  background: linear-gradient(145deg, #8c4ce7, #4f229b);
+}
+
+.selected-course {
+  min-height: 28px;
+  color: #bae6fd;
+  font-weight: 700;
+}
+
+.main-button {
+  min-width: 240px;
+  padding: 16px 28px;
+  color: #14213d;
+  cursor: pointer;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffe66d, #ffc400);
+  box-shadow: 0 8px 0 #b98300;
+  font-size: 1.15rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  transition: transform 150ms ease;
+}
+
+.main-button:hover:not(:disabled) {
+  transform: translateY(-3px);
+}
+
+.main-button:active:not(:disabled) {
+  box-shadow: 0 3px 0 #b98300;
+  transform: translateY(5px);
+}
+
+.main-button:disabled {
+  cursor: not-allowed;
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+.race-screen {
+  padding: 20px;
+}
+
+.race-information {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.race-information p {
+  margin: 4px 0 0;
+  color: #bae6fd;
+  font-weight: 700;
+}
+
+.countdown {
+  width: 90px;
+  color: var(--yellow) !important;
+  font-size: 3.6rem;
+  font-weight: 900 !important;
+  text-align: center;
+}
+
+.track {
+  position: relative;
+  padding-right: 36px;
+  overflow: hidden;
+  border: 8px solid #707986;
+  border-radius: 18px;
+  background: var(--track);
+  box-shadow: inset 0 0 35px rgba(0, 0, 0, 0.55);
+}
+
+.lane {
+  position: relative;
+  height: 92px;
+  border-bottom: 4px dashed rgba(255, 255, 255, 0.5);
+}
+
+.lane:last-child {
+  border-bottom: 0;
+}
+
+.lane-label {
+  position: absolute;
+  z-index: 2;
+  top: 8px;
+  left: 8px;
+  width: 145px;
+  padding: 7px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.62);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.lane-label span {
+  margin-right: 4px;
+}
+
+.car {
+  position: absolute;
+  z-index: 3;
+  top: 36px;
+  left: 15px;
+  display: grid;
+  width: 78px;
+  height: 43px;
+  place-items: center;
+  border: 3px solid rgba(255, 255, 255, 0.8);
+  border-radius: 12px 22px 8px 8px;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.45);
+  font-size: 1.5rem;
+  transition: left 120ms linear;
+}
+
+.car::before,
+.car::after {
+  position: absolute;
+  bottom: -10px;
+  width: 17px;
+  height: 17px;
+  content: "";
+  border: 3px solid #9ca3af;
+  border-radius: 50%;
+  background: #080808;
+}
+
+.car::before {
+  left: 8px;
+}
+
+.car::after {
+  right: 8px;
+}
+
+.car-informatica {
+  background: var(--blue);
+}
+
+.car-contabilidade {
+  background: var(--red);
+}
+
+.car-agropecuaria {
+  background: var(--green);
+}
+
+.car-financas {
+  background: var(--orange);
+}
+
+.car-administracao {
+  background: var(--purple);
+}
+
+.finish-line {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 55px;
+  width: 32px;
+  height: 100%;
+  background-color: white;
+  background-image:
+    linear-gradient(45deg, #111 25%, transparent 25%),
+    linear-gradient(-45deg, #111 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #111 75%),
+    linear-gradient(-45deg, transparent 75%, #111 75%);
+  background-position:
+    0 0,
+    0 16px,
+    16px -16px,
+    -16px 0;
+  background-size: 32px 32px;
+}
+
+.result-screen {
+  display: grid;
+  min-height: 600px;
+  place-items: center;
+  text-align: center;
+  background:
+    radial-gradient(circle, rgba(18, 102, 214, 0.95), rgba(3, 13, 33, 0.98));
+}
+
+.result-screen.hidden {
+  display: none;
+}
+
+#confettiCanvas {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.result-content {
+  position: relative;
+  z-index: 2;
+}
+
+.trophy {
+  margin: 0;
+  font-size: 6rem;
+  animation: bounce 800ms infinite alternate ease-in-out;
+}
+
+.result-label {
+  margin-bottom: 5px;
+  color: #bae6fd;
+  font-weight: 900;
+  letter-spacing: 0.15rem;
+  text-transform: uppercase;
+}
+
+.result-content h2 {
+  margin: 0;
+  color: var(--yellow);
+  font-size: clamp(2rem, 7vw, 5rem);
+  text-shadow: 0 6px 0 rgba(0, 0, 0, 0.3);
+}
+
+#resultMessage {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.invitation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 35px 0;
+  padding: 18px 30px;
+  border: 4px solid var(--yellow);
+  border-radius: 20px;
+  background: white;
+  color: var(--blue);
+  box-shadow:
+    0 0 35px rgba(255, 212, 59, 0.85),
+    0 12px 0 rgba(0, 0, 0, 0.25);
+  font-size: clamp(1.8rem, 6vw, 4rem);
+  text-transform: uppercase;
+  transform: rotate(-2deg);
+}
+
+footer {
+  padding: 22px 0 4px;
+  color: #93c5fd;
+  text-align: center;
+}
+
+@keyframes bounce {
+  from {
+    transform: translateY(0) rotate(-5deg);
+  }
+
+  to {
+    transform: translateY(-16px) rotate(5deg);
+  }
+}
+
+@media (max-width: 850px) {
+  .course-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .course-button:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .lane-label {
+    width: 110px;
+    overflow: hidden;
+    font-size: 0.65rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 560px) {
+  .game-container {
+    padding: 12px;
+  }
+
+  .screen {
+    min-height: 560px;
+    padding: 18px 12px;
+  }
+
+  .course-grid {
+    gap: 10px;
+    margin: 25px 0;
+  }
+
+  .course-button {
+    min-height: 135px;
+  }
+
+  .course-icon {
+    font-size: 2.7rem;
+  }
+
+  .race-information {
+    align-items: flex-start;
+  }
+
+  .countdown {
+    width: auto;
+    font-size: 2.5rem;
+  }
+
+  .track {
+    padding-right: 20px;
+  }
+
+  .lane {
+    height: 82px;
+  }
+
+  .finish-line {
+    right: 28px;
+    width: 24px;
+  }
+
+  .car {
+    top: 34px;
+    width: 62px;
+    height: 36px;
+  }
+}

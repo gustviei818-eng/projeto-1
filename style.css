@@ -287,11 +287,11 @@ h1 {
 }
 
 .car-informatica {
-  background: var(--blue);
+  background: var(--red);
 }
 
 .car-contabilidade {
-  background: var(--red);
+  background: var(--purple);
 }
 
 .car-agropecuaria {
@@ -303,7 +303,7 @@ h1 {
 }
 
 .car-administracao {
-  background: var(--purple);
+  background: var(--blue);
 }
 
 .finish-line {

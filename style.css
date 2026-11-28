@@ -133,7 +133,7 @@ h1 {
 }
 
 .informatica {
-  background: linear-gradient(145deg, #0674e8, #083a9e);
+  background: linear-gradient(145deg, #ff5252,  #b71c1c);
 }
 
 .contabilidade {
@@ -287,7 +287,7 @@ h1 {
 }
 
 .car-informatica {
-  background: var(--red);
+  background: #e53935
 }
 
 .car-contabilidade {
